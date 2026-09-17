@@ -1,0 +1,81 @@
+{
+  "manifest_version": 3,
+  "name": "Downloader for Twitter X",
+  "version": "4.0.3",
+  "description": "Download X (Twitter) videos, images, and post text from visible posts.",
+  "permissions": [
+    "downloads",
+    "activeTab",
+    "storage",
+    "tabs",
+    "scripting",
+    "cookies",
+    "declarativeNetRequest"
+  ],
+  "host_permissions": [
+    "https://api.github.com/*",
+    "https://auth.serp.co/*",
+    "https://api.x.com/*",
+    "https://x.com/*",
+    "https://www.x.com/*",
+    "https://twitter.com/*",
+    "https://www.twitter.com/*",
+    "https://mobile.twitter.com/*",
+    "https://*.x.com/*",
+    "https://*.twitter.com/*",
+    "https://*.twimg.com/*",
+    "https://t.co/*"
+  ],
+  "background": {
+    "service_worker": "background-enhanced.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://x.com/*",
+        "https://www.x.com/*",
+        "https://twitter.com/*",
+        "https://www.twitter.com/*",
+        "https://mobile.twitter.com/*",
+        "https://*.x.com/*",
+        "https://*.twitter.com/*"
+      ],
+      "js": [
+        "serp-bundles/content-1.graph.js"
+      ],
+      "css": [
+        "styles/overlay-buttons.css"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_title": "Downloader for Twitter X",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16-x.png",
+      "48": "icons/icon48-x.png",
+      "128": "icons/icon128-x.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16-x.png",
+    "48": "icons/icon48-x.png",
+    "128": "icons/icon128-x.png"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "offscreen-faststream.html",
+        "offscreen-faststream-legacy.js"
+      ],
+      "matches": [
+        "*://*/*"
+      ]
+    }
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self';"
+  }
+}
